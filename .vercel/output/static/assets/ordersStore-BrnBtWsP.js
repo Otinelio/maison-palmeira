@@ -1,0 +1,1 @@
+import{c as a,p as o}from"./middleware-CRcgsa59.js";const i=a()(o(e=>({orders:[],addOrder:s=>{const r={...s,id:String(Date.now()),status:"pending",time:new Date().toISOString()};return e(t=>({orders:[r,...t.orders]})),r},setStatus:(s,r)=>e(t=>({orders:t.orders.map(d=>d.id===s?{...d,status:r}:d)})),clear:()=>e({orders:[]})}),{name:"palmeira_orders"}));export{i as u};

@@ -1,0 +1,66 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import PageTransition from "@/components/PageTransition";
+import { GALLERY_IMAGES } from "@/data/menuData";
+
+export const Route = createFileRoute("/_public/gallery")({
+  head: () => ({
+    meta: [
+      { title: "Galerie | La Maison Palmeira" },
+      { name: "description", content: "Plats, ambiance et terrasse en images — La Maison Palmeira, Lomé." },
+    ],
+  }),
+  component: GalleryPage,
+});
+
+function GalleryPage() {
+  const [idx, setIdx] = useState<number | null>(null);
+  const close = () => setIdx(null);
+  const prev = () => setIdx(i => i === null ? null : (i - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length);
+  const next = () => setIdx(i => i === null ? null : (i + 1) % GALLERY_IMAGES.length);
+
+  return (
+    <PageTransition>
+      <section className="relative flex h-[50vh] min-h-[360px] items-center justify-center overflow-hidden bg-[#2C1810]">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80" alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <div className="relative text-center text-[#F5F0E8]">
+          <h1 className="font-serif text-6xl md:text-8xl">Galerie</h1>
+          <p className="mt-2 font-accent italic text-xl text-[#D4A843]">Les Saveurs en Images</p>
+        </div>
+      </section>
+
+      <section className="bg-[#FAF6EF] py-12">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
+            {GALLERY_IMAGES.map((g, i) => (
+              <motion.button key={g.id} onClick={() => setIdx(i)}
+                initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+                className="block w-full overflow-hidden rounded-2xl shadow-md break-inside-avoid"
+              >
+                <img src={g.src} alt="" loading="lazy" className="w-full" />
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {idx !== null && (
+          <motion.div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={close}
+          >
+            <button onClick={(e) => { e.stopPropagation(); close(); }} className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white"><X /></button>
+            <button onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20"><ChevronLeft /></button>
+            <motion.img key={idx} src={GALLERY_IMAGES[idx].src} alt="" className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
+              initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} onClick={e => e.stopPropagation()}
+            />
+            <button onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20"><ChevronRight /></button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </PageTransition>
+  );
+}

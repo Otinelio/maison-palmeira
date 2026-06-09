@@ -1,0 +1,175 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Palmeira brand tokens */
+  --color-palm-primary: var(--palm-primary);
+  --color-palm-primary-dark: var(--palm-primary-dark);
+  --color-palm-secondary: var(--palm-secondary);
+  --color-palm-secondary-light: var(--palm-secondary-light);
+  --color-palm-green: var(--palm-green);
+  --color-palm-gold: var(--palm-gold);
+  --color-palm-cream: var(--palm-cream);
+  --color-palm-ivory: var(--palm-ivory);
+  --color-palm-espresso: var(--palm-espresso);
+  --color-palm-muted: var(--palm-muted);
+  --color-palm-whatsapp: var(--palm-whatsapp);
+
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Lato", sans-serif;
+  --font-accent: "Cormorant Garamond", serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Palmeira brand colors */
+  --palm-primary: #C4913A;
+  --palm-primary-dark: #A67A2E;
+  --palm-secondary: #2C1810;
+  --palm-secondary-light: #3D2418;
+  --palm-green: #2D5A1B;
+  --palm-gold: #D4A843;
+  --palm-cream: #F5F0E8;
+  --palm-ivory: #FAF6EF;
+  --palm-espresso: #1A0E08;
+  --palm-muted: #7A6355;
+  --palm-whatsapp: #25D366;
+
+  /* shadcn defaults mapped to brand */
+  --background: #FAF6EF;
+  --foreground: #1A0E08;
+  --card: #ffffff;
+  --card-foreground: #1A0E08;
+  --popover: #ffffff;
+  --popover-foreground: #1A0E08;
+  --primary: #C4913A;
+  --primary-foreground: #FAF6EF;
+  --secondary: #F0E6D6;
+  --secondary-foreground: #2C1810;
+  --muted: #EFE6D5;
+  --muted-foreground: #7A6355;
+  --accent: #2D5A1B;
+  --accent-foreground: #F5F0E8;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #FAF6EF;
+  --border: #E6D8BF;
+  --input: #E6D8BF;
+  --ring: #C4913A;
+}
+
+.dark {
+  --background: #2C1810;
+  --foreground: #F5F0E8;
+  --card: #3D2418;
+  --card-foreground: #F5F0E8;
+  --popover: #3D2418;
+  --popover-foreground: #F5F0E8;
+  --primary: #C4913A;
+  --primary-foreground: #1A0E08;
+  --secondary: #3D2418;
+  --secondary-foreground: #F5F0E8;
+  --muted: #3D2418;
+  --muted-foreground: #B8A78E;
+  --accent: #2D5A1B;
+  --accent-foreground: #F5F0E8;
+  --border: rgba(245, 240, 232, 0.12);
+  --input: rgba(245, 240, 232, 0.15);
+  --ring: #C4913A;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility font-serif { font-family: var(--font-serif); }
+@utility font-accent { font-family: var(--font-accent); }
+@utility font-sans { font-family: var(--font-sans); }
+
+@utility glass-card {
+  background: rgba(196, 145, 58, 0.10);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 168, 67, 0.18);
+}
+
+@utility wood-texture {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(44, 24, 16, 0.04) 0px,
+    rgba(44, 24, 16, 0.04) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+@utility ring-glow {
+  box-shadow: 0 10px 30px -10px rgba(196, 145, 58, 0.45);
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  50% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+}
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 145, 58, 0.55); }
+  50% { box-shadow: 0 0 0 12px rgba(196, 145, 58, 0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%,60% { transform: translateX(-6px); }
+  40%,80% { transform: translateX(6px); }
+}
+
+@utility animate-float { animation: float-slow 4s ease-in-out infinite; }
+@utility animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+@utility animate-pulse-amber { animation: pulse-amber 1.6s ease-in-out infinite; }
+@utility animate-shake { animation: shake 0.4s ease-in-out; }
